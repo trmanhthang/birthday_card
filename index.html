@@ -1,40 +1,103 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="vi">
 <head>
-  <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/webstorm-icon-logo.svg" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>WS playground</title>
-  <link rel="stylesheet" href="/style.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Thiệp Sinh Nhật 3D Sang Trọng</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@500;700&display=swap"
+          rel="stylesheet">
+    <link rel="stylesheet" href="main.css">
 </head>
 <body>
-<header class="logo">
-  <a href="https://www.jetbrains.com/webstorm/">
-    <img src="/webstorm-logo.svg" alt="WebStorm logo" width="344"
-         height="90">
-  </a>
-</header>
-<main id="app">
-  <h1 class="title">
-    Thank you for trying it out. <br /> Your first project is up and running
-    now.
-  </h1>
-  <section class="counter">
-    <div class="counter-info">
-      <p class="counter-text">Counter is</p>
-      <p class="counter-value" id="counter-value"></p>
+
+<canvas id="fireworksCanvas"></canvas>
+
+<div class="envelope-wrapper" id="envelopeWrapper">
+    <div class="envelope" id="envelope">
+        <div class="flap"></div>
+        <div class="pocket"></div>
+        <div class="letter-text">Bấm để mở Thư ✉️</div>
     </div>
-    <div class="counter-interaction">
-      <button id="increaseByOne" type="button">+1</button>
-      <button id="increaseByTwo" type="button">+2</button>
-      <button id="decreaseByOne" type="button">-1</button>
-      <button id="decreaseByTwo" type="button">-2</button>
+</div>
+
+<div class="book-container hidden" id="bookContainer">
+    <div class="book">
+        <div id="pages" class="pages">
+
+            <div class="page cover-front">
+                <div class="gold-border">
+                    <p class="title-cover">Thư Mời</p>
+                    <p class="subtitle-cover">Tham dự sinh nhật</p>
+                    <p class="subtitle-cover">✨ Mời bé Như Quỳnh ✨</p>
+                    <p class="subtitle-cover">📅 13/06/2026</p>
+                </div>
+            </div>
+
+            <div class="page"></div>
+
+            <div class="page">
+                <p class="poem">Chào bé! 🎂
+                    <br>
+                    Rất vui khi được gửi đến bé tấm thiệp này.
+                    <br>
+                    Thêm một tuổi mới, thêm những kỷ niệm đẹp và thêm những khoảng khắc tuyệt vời đồng hành trong cuộc
+                    sống.
+                    <br>
+                    Vì vậy, mình mong rằng bé sẽ dành chút thời gian để cùng tạo nên những khoảnh khắc đáng nhớ
+                    trong ngày đặc biệt này.</p>
+            </div>
+            <div class="page">
+                <p class="text-content"># Bé được mời tham dự sinh nhật của
+                    <br>
+
+                    # MẠNH THẮNG
+                    <br>
+
+                    🎂 Sinh nhật lần thứ: 29
+                    <br>
+
+                    📅 Thời gian: 18:30 - 13/06/2026</p>
+            </div>
+
+            <div class="page">
+                <p class="poem"># Một Lời Cảm Ơn
+                    <br>
+
+                    Cảm ơn bé vì đã xuất hiện trong hành trình của mình.
+                    <br>
+
+                    Sự hiện diện của bé luôn là điều đáng trân trọng.
+                    <br>
+
+                    Hy vọng sẽ được cùng bé chia sẻ niềm vui trong ngày đặc biệt này.</p>
+            </div>
+            <div class="page">
+                <p class="text-content"># Món Quà Ý Nghĩa Nhất
+                    <br>
+                    Sự có mặt của bé chính là món quà tuyệt vời nhất.
+                    <br>
+                    Không cần những món quà đắt tiền,
+                    chỉ cần bé đến và cùng tận hưởng bữa tiệc là đã rất vui rồi.
+
+                    💖</p>
+            </div>
+
+            <div class="page">
+                <p class="title-cover" style="font-size: 3.5vw; color: #8b1e2f;"># HẸN GẶP BÉ TẠI BỮA TIỆC ❤️
+                    <br>
+                    🎉 🎂 🎈 🎁 ✨
+                    <br>
+                    **See You At The Party!**
+                </p>
+            </div>
+            <div class="page cover-back">
+                <div class="gold-border"></div>
+            </div>
+
+        </div>
     </div>
-  </section>
-</main>
-<footer class="technologies">
-  <img src="/technologies.svg" alt="List of supported technologies">
-</footer>
-<script type="module" src="/src/main.js"></script>
+</div>
+
+<script src="./src/main.js"></script>
 </body>
 </html>

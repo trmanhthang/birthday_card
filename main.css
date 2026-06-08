@@ -1,0 +1,226 @@
+/* Toàn bộ thiết lập CSS chuẩn hóa và mượt mà 60fps */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(circle at center, #3a0007, #1a0003, #000000); /* Màu đỏ đô quý phái */
+    font-family: 'Quicksand', sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* PHÁO HOA CANVAS */
+#fireworksCanvas {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* ================= CONTAINER BAO THƯ ================= */
+.envelope-wrapper {
+    position: absolute;
+    z-index: 10;
+    cursor: pointer;
+    transition: transform 0.8s ease-in-out, opacity 0.8s ease-in-out;
+    perspective: 1000px;
+}
+
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background-color: #8b1e2f; /* Đỏ đô sang trọng */
+    border-radius: 0 0 8px 8px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+}
+
+/* Nắp bao thư */
+.envelope .flap {
+    position: absolute;
+    top: 0; left: 0;
+    width: 0; height: 0;
+    border-left: 150px solid transparent;
+    border-right: 150px solid transparent;
+    border-top: 110px solid #a72439; /* Đỏ sáng hơn tí tạo khối */
+    transform-origin: top;
+    transition: transform 0.5s ease-in-out;
+    z-index: 3;
+}
+
+/* Thân bao thư (Túi) */
+.envelope .pocket {
+    position: absolute;
+    bottom: 0; left: 0;
+    width: 0; height: 0;
+    border-left: 150px solid #731826;
+    border-right: 150px solid #731826;
+    border-bottom: 100px solid #5c131e;
+    border-radius: 0 0 8px 8px;
+    z-index: 2;
+}
+
+.envelope .letter-text {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    top: 120px;
+    color: #d4af37; /* Chữ vàng kim */
+    font-weight: bold;
+    z-index: 4;
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* Khi mở bao thư */
+.envelope.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1; /* Hạ xuống sau khi mở */
+}
+
+/* Trạng thái biến mất của bao thư */
+.envelope-wrapper.fade-out {
+    transform: translateY(100vh) scale(0.5);
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* ================= CONTAINER CUỐN SÁCH 3D ================= */
+.book-container {
+    position: relative;
+    z-index: 5;
+    transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1), opacity 1s;
+    transform: translateY(100vh) scale(0.7); /* Mặc định giấu phía dưới */
+    opacity: 0;
+}
+
+.book-container.slide-up {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+}
+
+.book {
+    perspective: 200vw;
+}
+
+.pages {
+    width: 60vw;
+    height: 42vw;
+    position: relative;
+    transform-style: preserve-3d;
+    border-radius: 8px;
+}
+
+/* Style chung của từng trang */
+.page {
+    position: absolute;
+    top: 0;
+    width: 30vw;
+    height: 42vw;
+    transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+    backface-visibility: hidden;
+    border-radius: 4px 8px 8px 4px;
+    user-select: none;
+    cursor: pointer;
+    background: #ffffff url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+    padding: 3vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    will-change: transform; /* Tối ưu hóa 60fps phần cứng */
+}
+
+/* Bìa trước & Bìa sau */
+.page.cover-front {
+    background: linear-gradient(135deg, #8b1e2f 0%, #4a0f18 100%);
+    color: #fff;
+}
+.page.cover-back {
+    background: linear-gradient(135deg, #4a0f18 0%, #8b1e2f 100%);
+}
+
+.gold-border {
+    border: 3px double #d4af37; /* Viền đôi vàng kim quý phái */
+    width: 100%; height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+/* Thiết lập lật trang (Trang lẻ bên phải, trang chẵn bên trái) */
+.page:nth-child(odd) {
+    transform-origin: left;
+    right: 0;
+}
+.page:nth-child(odd):hover {
+    transform: rotateY(-12deg);
+}
+
+.page:nth-child(even) {
+    transform-origin: right;
+    left: 0;
+    transform: rotateY(180deg);
+}
+
+/* Các class kích hoạt lật qua JS */
+.page.flipped:nth-child(odd) {
+    transform: rotateY(-180deg);
+}
+.page.flipped:nth-child(even) {
+    transform: rotateY(0deg);
+}
+
+/* ================= TYPOGRAPHY (CHỮ SANG TRỌNG) ================= */
+.page p.title-cover {
+    font-family: 'Dancing Script', cursive;
+    font-size: 5vw;
+    color: #d4af37; /* Vàng Kim */
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+    text-align: center;
+    margin: 0;
+}
+.page p.subtitle-cover {
+    font-size: 1.5vw;
+    color: #ffffff;
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+.page p.poem {
+    font-family: 'Dancing Script', cursive;
+    font-size: 1.7vw;
+    color: #8b1e2f; /* Đỏ Đô */
+    font-weight: bold;
+    line-height: 1.5;
+}
+.page p.text-content {
+    font-size: 1.5vw;
+    color: #333333; /* Trắng/Xám tối tinh tế trên nền giấy */
+    text-align: justify;
+    line-height: 1.8;
+    font-weight: 500;
+}
+
+/* ================= RESPONSIVE TRÊN MOBILE ================= */
+@media (max-width: 768px) {
+    .pages { width: 86vw; height: 62vw; }
+    .page { width: 43vw; height: 62vw; padding: 4vw; }
+    .page p.title-cover { font-size: 7.5vw; }
+    .page p.subtitle-cover { font-size: 2.5vw; }
+    .page p.poem { font-size: 4.5vw; }
+    .page p.text-content { font-size: 2.6vw; line-height: 1.5; }
+    .envelope { width: 260px; height: 180px; }
+    .envelope .flap, .envelope .pocket { border-left-width: 130px; border-right-width: 130px; }
+    .envelope .flap { border-top-width: 95px; }
+    .envelope .pocket { border-bottom-width: 85px; }
+    .envelope .letter-text { top: 110px; font-size: 12px; }
+}
