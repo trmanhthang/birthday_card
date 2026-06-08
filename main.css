@@ -216,7 +216,7 @@ body {
     .page { width: 43vw; height: 62vw; padding: 4vw; }
     .page p.title-cover { font-size: 7.5vw; }
     .page p.subtitle-cover { font-size: 2.5vw; }
-    .page p.poem { font-size: 4.5vw; }
+    .page p.poem { font-size: 2.5vw; }
     .page p.text-content { font-size: 2.6vw; line-height: 1.5; }
     .envelope { width: 260px; height: 180px; }
     .envelope .flap, .envelope .pocket { border-left-width: 130px; border-right-width: 130px; }
